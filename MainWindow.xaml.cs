@@ -74,6 +74,20 @@ namespace Diakok_JSON
                 DiakDataGrid.Items.Refresh();
                 Kiir();
             }
+            
+        }
+        private void ChooseDiak_Click(object sender, RoutedEventArgs e)
+        {
+            if (DiakDataGrid.SelectedItem is Diak)
+            {
+                var d = DiakDataGrid.SelectedItem as Diak;
+                KeresztnévTextBox.Text = d.név.keresztnév;
+                VezeteknevTextBox.Text = d.név.vezetéknév;
+                TelefonszámTextBox.Text = d.telefonszám;
+                EmailcímTextBox.Text = d.emailcím;
+                ZsebpénzTextBox.Text = d.zsebpénz.ToString();
+                TelefonTipusaComboBox.Text = d.telefonTípus;
+            }
         }
     }
 }
