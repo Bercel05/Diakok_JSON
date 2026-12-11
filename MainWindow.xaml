@@ -10,8 +10,7 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200" />
             <ColumnDefinition Width="*" /> 
-            
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="DiakDataGrid" Grid.Column="1"></DataGrid>
+        <DataGrid x:Name="DiakDataGrid" Grid.Column="1"/>
     </Grid>
 </Window>
