@@ -40,5 +40,13 @@ namespace Diakok_JSON
                 MessageBox.Show($"Hiba történt a diákok betöltésekor: {e.Message}");
             }
         }
+        private void AddDiak_Click(object sender, RoutedEventArgs e)
+        {
+            Diak uj = new Diak(new Nev(KeresztnévTextBox.Text, VezeteknevTextBox.Text), TelefonszámTextBox.Text, EmailcímTextBox.Text, int.Parse(ZsebpénzTextBox.Text), TelefonTipusaComboBox.Text);
+            diakok.Add(uj);
+            DiakDataGrid.Items.Refresh();
+            string fajlba = JsonSerializer.Serialize(diakok);
+            File.WriteAllText("diakok.json", fajlba );
+        }
     }
 }
