@@ -11,7 +11,7 @@
             <ColumnDefinition Width="200" />
             <ColumnDefinition Width="*" /> 
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="DiakDataGrid" Grid.Column="1"/>
+        <DataGrid x:Name="DiakDataGrid" Grid.Column="1" SelectionChanged="ChooseDiak_Click"/>
         <StackPanel Grid.Column="0">
             <Label Content="Vezetéknév" Margin="0,0,0,5"/>
             <TextBox x:Name="VezeteknevTextBox" Text="Nagy" Margin="0,0,0,5"/>
@@ -31,7 +31,7 @@
             </ComboBox>
             <Button Content="Diák hozzáadása" Click="AddDiak_Click" Margin="0,0,0,5"/>
             <Button Content="Diák törlése" Click="DeleteDiak_Click" Margin="0,0,0,5" />
-            <Button Content="Diák kiválasztása" Click="ChooseDiak_Click" Margin="0,0,0,5" />
+            <Button Content="Diák Módosítása" Click="Modositas" Margin="0,0,0,5" />
         </StackPanel>
     </Grid>
 </Window>

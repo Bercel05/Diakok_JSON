@@ -51,7 +51,7 @@ namespace Diakok_JSON
             string fajlba = JsonSerializer.Serialize(diakok, options);
             File.WriteAllText("diakok.json", fajlba);
         }
-        
+
         private void AddDiak_Click(object sender, RoutedEventArgs e)
         {
             Diak uj = new Diak(new Nev(KeresztnévTextBox.Text, VezeteknevTextBox.Text), TelefonszámTextBox.Text, EmailcímTextBox.Text, int.Parse(ZsebpénzTextBox.Text), TelefonTipusaComboBox.Text);
@@ -63,18 +63,18 @@ namespace Diakok_JSON
                 Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
             };
             string fajlba = JsonSerializer.Serialize(diakok);
-            File.WriteAllText("diakok.json", fajlba );
+            File.WriteAllText("diakok.json", fajlba);
         }
         private void DeleteDiak_Click(object sender, RoutedEventArgs e)
         {
-            if(DiakDataGrid.SelectedItem is Diak)
+            if (DiakDataGrid.SelectedItem is Diak)
             {
                 var d = DiakDataGrid.SelectedItem as Diak;
                 diakok.Remove(d);
                 DiakDataGrid.Items.Refresh();
                 Kiir();
             }
-            
+
         }
         private void ChooseDiak_Click(object sender, RoutedEventArgs e)
         {
@@ -88,6 +88,20 @@ namespace Diakok_JSON
                 ZsebpénzTextBox.Text = d.zsebpénz.ToString();
                 TelefonTipusaComboBox.Text = d.telefonTípus;
             }
+        }
+        
+
+        private void Modositas(object sender, RoutedEventArgs e)
+        {
+            var d = DiakDataGrid.SelectedItem as Diak;
+            d.név.keresztnév = KeresztnévTextBox.Text;
+            d.név.vezetéknév = VezeteknevTextBox.Text;
+            d.telefonszám = TelefonszámTextBox.Text;
+            d.emailcím = EmailcímTextBox.Text;
+            d.zsebpénz = int.Parse(ZsebpénzTextBox.Text);
+            d.telefonTípus = TelefonTipusaComboBox.Text;
+            DiakDataGrid.Items.Refresh();
+            Kiir();
         }
     }
 }
